@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:14-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_PASSWORD: ci-password
           POSTGRES_DB: vaalikoppi
@@ -95,11 +95,11 @@ jobs:
 
   e2e:
     environment: Production
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     services:
       postgres:
-        image: postgres:14-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_PASSWORD: ci-password
           POSTGRES_DB: vaalikoppi
