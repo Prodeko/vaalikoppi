@@ -18,7 +18,7 @@ on:
 jobs:
   e2e:
     environment: Production
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:18-alpine
