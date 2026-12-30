@@ -1,0 +1,21 @@
+name: Release vaalikoppi-raksa to the cluster
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  release:
+    # Azure refuses the release identity to a run of any other branch.
+    if: github.ref == 'refs/heads/prod-raksa'
+    permissions:
+      id-token: write
+      contents: read
+    uses: Prodeko/release-workflow/.github/workflows/release.yml@main
+    with:
+      app: vaalikoppi-raksa
+      image: vaalikoppi/vaalikoppi-raksa
+      client-id: ${{ vars.CLUSTER_RELEASE_CLIENT_ID_VAALIKOPPI_RAKSA }}
+      build-args: DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres
+      postgres-image: postgres:18-alpine
